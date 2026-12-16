@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Explore KNOX 2D AI videos, creator resources, video references and repost licensing.">
+  <title>KNOX — Creator Studio</title>
+  <style>
+    :root{
+      --bg:#09090d;--panel:#111118;--panel2:#15151e;--text:#f5f3fa;--muted:#a4a1b2;
+      --line:rgba(255,255,255,.10);--purple:#a78bfa;--purple2:#7c3aed;--green:#9ce6b1;
+      --max:1160px;--radius:22px;--shadow:0 24px 80px rgba(0,0,0,.38)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 5%,rgba(124,58,237,.16),transparent 35%),radial-gradient(ellipse at 5% 45%,rgba(99,102,241,.08),transparent 35%)}
+    .grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(9,9,13,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.16em;font-size:19px}
+    .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#c4b5fd,#6d28d9);display:grid;place-items:center;color:#09090d;font-weight:950;letter-spacing:-.08em;box-shadow:0 0 28px rgba(167,139,250,.35)}
+    .nav-links{display:flex;align-items:center;gap:27px;color:var(--muted);font-size:13px;font-weight:650}
+    .nav-links a:hover{color:white}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 19px;font-size:13px;font-weight:800;transition:.2s ease;border:1px solid transparent}
+    .nav-cta,.btn-primary{background:linear-gradient(110deg,#c4b5fd,#8b5cf6);color:#100b1b;box-shadow:0 8px 28px rgba(139,92,246,.22)}
+    .nav-cta:hover,.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(139,92,246,.34)}
+    .btn-secondary{border-color:var(--line);background:rgba(255,255,255,.035);color:var(--text)}
+    .btn-secondary:hover{border-color:rgba(196,181,253,.5);background:rgba(167,139,250,.08)}
+    .menu-btn{display:none;background:none;color:white;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+    .hero{padding:92px 0 88px;position:relative}
+    .hero-layout{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:65px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(167,139,250,.28);background:rgba(139,92,246,.09);color:#d8ccff;border-radius:999px;padding:7px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+    .pulse{width:7px;height:7px;border-radius:50%;background:#a78bfa;box-shadow:0 0 12px #a78bfa}
+    h1{font-size:clamp(48px,7.5vw,88px);line-height:.98;letter-spacing:-.075em;margin:25px 0 22px;font-weight:900}
+    .gradient-text{background:linear-gradient(100deg,#fff 5%,#c4b5fd 55%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{max-width:580px;color:var(--muted);font-size:17px;line-height:1.8}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .micro-proof{display:flex;align-items:center;gap:12px;margin-top:34px;color:#888596;font-size:12px}
+    .micro-line{height:1px;width:38px;background:linear-gradient(90deg,#a78bfa,transparent)}
+    .hero-art{position:relative;min-height:440px;display:grid;place-items:center}
+    .orb{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(196,181,253,.35),rgba(124,58,237,.12) 42%,transparent 70%);filter:blur(8px)}
+    .profile-card{position:relative;width:min(100%,370px);padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));box-shadow:var(--shadow);transform:rotate(2deg)}
+    .profile-image{width:100%;aspect-ratio:4/4.25;object-fit:cover;object-position:center;border-radius:18px;background:linear-gradient(145deg,#282039,#111118);display:block}
+    .profile-caption{display:flex;justify-content:space-between;align-items:center;padding:15px 4px 3px}
+    .profile-caption strong{letter-spacing:.18em;font-size:14px}
+    .profile-caption span{font-size:11px;color:var(--muted)}
+    .floating-tag{position:absolute;right:-20px;top:55px;background:#171521;border:1px solid rgba(196,181,253,.28);border-radius:14px;padding:12px 15px;box-shadow:var(--shadow);font-size:12px;color:#ddd4ff}
+    .floating-tag b{display:block;color:white;font-size:15px}
+    .floating-tag.bottom{right:auto;left:-24px;top:auto;bottom:55px}
+    section{padding:88px 0}
+    .section-head{max-width:700px;margin-bottom:38px}
+    .kicker{color:#b9a5ff;text-transform:uppercase;font-size:11px;letter-spacing:.19em;font-weight:850}
+    h2{font-size:clamp(32px,4.5vw,50px);letter-spacing:-.055em;line-height:1.08;margin:12px 0}
+    .section-desc{color:var(--muted);font-size:15px;max-width:650px;margin:0}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .feature{padding:27px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+    .feature-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:rgba(167,139,250,.12);color:#c4b5fd;margin-bottom:19px}
+    .feature h3{font-size:18px;margin:0 0 8px;letter-spacing:-.02em}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .step{padding:23px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+    .step-num{font-size:12px;color:#b9a5ff;font-weight:900;letter-spacing:.15em}
+    .step h3{margin:14px 0 7px;font-size:16px}
+    .step p{margin:0;color:var(--muted);font-size:13px}
+    .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .video-card{border:1px solid var(--line);background:var(--panel);border-radius:22px;overflow:hidden}
+    .video-card video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#050507}
+    .video-info{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .video-info strong{font-size:14px}
+    .video-info span{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+    .pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+    .price-card{position:relative;padding:30px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(155deg,#15141e,#101016);overflow:hidden}
+    .price-card.featured{border-color:rgba(167,139,250,.55);box-shadow:0 0 55px rgba(124,58,237,.12)}
+    .price-card.featured:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#c4b5fd,transparent)}
+    .popular{position:absolute;right:20px;top:20px;border:1px solid rgba(167,139,250,.35);background:rgba(139,92,246,.13);color:#d8ccff;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+    .plan-label{color:#b9a5ff;font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+    .price{display:flex;align-items:baseline;gap:8px;margin:12px 0 4px}
+    .price strong{font-size:52px;letter-spacing:-.07em;line-height:1}
+    .price del{color:#777382;font-size:17px}
+    .price-note{color:var(--muted);font-size:12px}
+    .plan-desc{color:var(--muted);font-size:14px;margin:18px 0 20px;min-height:44px}
+    .check-list{list-style:none;padding:0;margin:0 0 25px;display:grid;gap:12px}
+    .check-list li{display:flex;gap:10px;align-items:flex-start;color:#d8d5e0;font-size:13px}
+    .check{color:var(--green);font-weight:900}
+    .price-card .btn{width:100%}
+    .note{font-size:11px;color:#8e8a9a;margin-top:13px;text-align:center}
+    .license-wrap{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel)}
+    .license-row{display:grid;grid-template-columns:1fr auto;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);gap:15px}
+    .license-row:last-child{border-bottom:0}
+    .license-row strong{display:block;font-size:14px}
+    .license-row small{color:var(--muted);font-size:12px}
+    .license-price{font-weight:850;font-size:18px;color:#d8ccff;white-space:nowrap}
+    .policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .policy{padding:24px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+    .policy h3{margin:0 0 10px;font-size:16px}
+    .policy p,.policy li{color:var(--muted);font-size:13px}
+    .policy ul{padding-left:18px;margin:8px 0 0}
+    .warning{border-color:rgba(248,113,113,.25);background:rgba(127,29,29,.10)}
+    .warning h3{color:#ffb4b4}
+    .faq-list{display:grid;gap:10px;max-width:850px}
+    details{border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);padding:17px 20px}
+    summary{cursor:pointer;font-weight:750;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:15px}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";color:#c4b5fd;font-size:20px;line-height:1}
+    details[open] summary:after{content:"−"}
+    details p{color:var(--muted);font-size:13px;margin:12px 0 0}
+    .final-cta{padding:42px;border:1px solid rgba(167,139,250,.25);border-radius:28px;background:radial-gradient(ellipse at 90% 0%,rgba(124,58,237,.22),transparent 45%),linear-gradient(135deg,#171421,#101016);display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .final-cta h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px}
+    .final-cta p{color:var(--muted);margin:0;font-size:14px}
+    footer{padding:35px 0 42px;border-top:1px solid var(--line);margin-top:80px}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footer-copy{font-size:11px;color:#858191}
+    .footer-links{display:flex;gap:18px;color:var(--muted);font-size:12px}
+    .footer-links a:hover{color:white}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#24212e;border:1px solid rgba(196,181,253,.25);color:white;border-radius:12px;padding:11px 16px;font-size:12px;transition:.25s;z-index:50}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){
+      .hero-layout{grid-template-columns:1fr;gap:30px}.hero{padding-top:68px}.hero-art{min-height:390px}
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#0e0d14;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}
+      .nav-links.open{display:flex}.menu-btn{display:inline-flex}.nav-cta{display:none}
+    }
+    @media(max-width:650px){
+      .container{width:min(100% - 30px,var(--max))}section{padding:66px 0}
+      .intro-grid,.steps,.video-grid,.pricing-grid,.policy-grid{grid-template-columns:1fr}
+      .hero{padding:58px 0 55px}.hero-copy{font-size:15px}.hero-art{min-height:350px}
+      .profile-card{width:min(82%,330px)}.floating-tag{right:-2px}.floating-tag.bottom{left:-3px}
+      .price-card{padding:24px}.plan-desc{min-height:0}
+      .final-cta{padding:27px;align-items:flex-start;flex-direction:column}
+      .footer-inner{align-items:flex-start;flex-direction:column}.license-row{padding:16px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+    /* KNOX PIXEL / ARCADE ART DIRECTION */
+    :root{--bg:#08070d;--panel:#100e19;--panel2:#171326;--text:#f7f4ff;--muted:#b0a9c2;--line:rgba(190,151,255,.24);--purple:#c084fc;--purple2:#9333ea;--green:#a3f7c5;--radius:4px;--shadow:8px 8px 0 rgba(93,40,160,.22)}
+    body{font-family:'Courier New',ui-monospace,monospace;background-color:var(--bg);background-image:linear-gradient(rgba(166,120,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(166,120,255,.045) 1px,transparent 1px);background-size:24px 24px}
+    h1,h2,h3,.brand,.kicker,.eyebrow,.btn,.nav-links,.plan-label,.step-num,.popular{font-family:'Courier New',ui-monospace,monospace}
+    h1{letter-spacing:-.07em;text-transform:uppercase;text-shadow:4px 4px 0 #4c1d95}
+    h2{letter-spacing:-.055em;text-transform:uppercase}
+    .topbar{background:rgba(8,7,13,.94);border-bottom:2px solid #6d28d9;backdrop-filter:blur(12px)}
+    .brand-mark{border-radius:2px;background:#a855f7;box-shadow:4px 4px 0 #4c1d95}
+    .nav-cta,.btn{border-radius:2px;border:2px solid #c084fc;box-shadow:4px 4px 0 #4c1d95;text-transform:uppercase;letter-spacing:.03em}
+    .nav-cta:hover,.btn-primary:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #4c1d95}
+    .btn-secondary{border-color:#7351a8;box-shadow:4px 4px 0 #302044}
+    .eyebrow{border-radius:2px;border:1px solid #8b5cf6;background:#160f25}
+    .pulse{border-radius:0;box-shadow:0 0 10px #c084fc}
+    .profile-card,.feature,.step,.video-card,.price-card,.license-wrap,.policy,details,.final-cta{border-radius:3px;box-shadow:var(--shadow)}
+    .profile-card{border:2px solid #8b5cf6;background:#100e19;transform:none}
+    .profile-image{border-radius:1px;image-rendering:pixelated}
+    .floating-tag{border-radius:2px;border:2px solid #8b5cf6;box-shadow:4px 4px 0 #30164c}
+    .feature-icon{border-radius:2px;border:1px solid #8b5cf6}
+    .price-card.featured{border:2px solid #c084fc;box-shadow:6px 6px 0 #4c1d95}
+    .popular{border-radius:2px}
+    .license-row{border-bottom:1px dashed var(--line)}
+    .policy{border-left:3px solid #a855f7}
+    .warning{border-left-color:#fb7185}
+    .final-cta{border:2px solid #8b5cf6;background:linear-gradient(120deg,#160f25,#0e0b16)}
+    .grid-bg{opacity:.22;background-size:24px 24px}
+    .nav-links{gap:17px;font-size:11px}
+    .nav-links a{white-space:nowrap}
+    .nav-cta{font-size:11px;padding:11px 13px;white-space:nowrap}
+    .pixel-label{display:inline-block;color:#d8b4fe;font-size:11px;letter-spacing:.12em;border:1px dashed #8b5cf6;padding:7px 9px;margin:8px 0 0}
+    .policy-intro{padding:20px;border:2px solid #8b5cf6;background:#120d1d;margin-bottom:18px}
+    .policy-intro p{color:var(--muted);font-size:13px;margin:8px 0 0}
+    .policy-number{color:#d8b4fe;font-size:11px;font-weight:bold;letter-spacing:.12em}
+    .rules-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .notice{font-size:12px;color:#c4b5fd;border:1px dashed #8b5cf6;padding:13px;margin-top:18px}.cta-actions{display:flex;flex-wrap:wrap;gap:12px}.contact-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.contact-tile{border:2px solid #7351a8;background:#100e19;padding:18px;box-shadow:4px 4px 0 #302044}.contact-tile strong{display:block;color:#e9d5ff;font-size:13px}.contact-tile span{display:block;color:var(--muted);font-size:12px;margin-top:5px}.contact-tile a{display:inline-block;color:#d8b4fe;font-size:12px;margin-top:9px;text-decoration:underline;text-underline-offset:3px}@media(max-width:650px){.contact-strip{grid-template-columns:1fr}.cta-actions{width:100%}.cta-actions .btn{width:100%}}
+    @media(max-width:850px){.nav-links{gap:14px}.nav-links.open{display:flex}.nav-cta{display:inline-flex;position:absolute;right:66px;top:18px;padding:8px 9px;font-size:9px}.nav{gap:8px}.brand{font-size:15px}}
+    @media(max-width:520px){.nav-cta{right:57px;padding:7px 8px;font-size:8px}.nav{height:68px}.nav-links{top:68px}.menu-btn{padding:7px}.hero-art{min-height:320px}h1{font-size:clamp(39px,12vw,62px)}}
+  </style>
+</head>
+<body>
+  <div class="ambient"></div><div class="grid-bg"></div>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="KNOX home"><span class="brand-mark">K</span><span>KNOX</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#references">References</a><a href="#courses">Courses</a><a href="#licensing">Licensing</a><a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="#rules">REPOST RULES ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> 2D AI VIDEO CREATOR · KNOX</div>
+          <h1>I CREATE<br><span class="gradient-text">2D WORLDS.</span></h1>
+          <p class="hero-copy">KNOX is where I create original, stylised 2D AI videos. I shape the ideas and prompts behind the videos, then refine the results into short visual stories. I also share selected resources and a step-by-step look at the creative workflow.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#courses">Explore the courses <span>↘</span></a>
+            <a class="btn btn-secondary contact-link" href="https://www.instagram.com/nikitbisht1/" target="_blank" rel="noopener">Message me on Instagram ↗</a>
+          </div>
+          <div class="micro-proof"><span class="micro-line"></span> 2D AI VIDEOS · PROMPT-LED CREATION · STORYTELLING</div>
+        </div>
+        <div class="hero-art">
+          <div class="orb"></div>
+          <div class="profile-card">
+            <img class="profile-image" src="knox.jpg" alt="KNOX creator profile image" onerror="this.style.opacity='.15';this.alt='Add your knox.jpg image beside index.html';">
+            <div class="profile-caption"><strong>K N O X</strong><span>2D AI VIDEO CREATOR</span></div>
+          </div>
+          <div class="floating-tag"><b>01 / CREATE</b>Start with an idea</div>
+          <div class="floating-tag bottom"><b>02 / REFINE</b>Build your visual style</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="kicker">01 — WHAT KNOX IS</div><h2>Original 2D videos.<br><span class="gradient-text">Made with AI.</span></h2><p class="section-desc">I create short-form 2D AI videos, shaping the concepts and prompts behind each visual story. KNOX is focused on original 2D AI video creation—not a collection of reposted clips.</p><div class="pixel-label">MADE BY KNOX / ORIGINAL 2D WORK</div></div>
+        <div class="intro-grid">
+          <article class="feature"><div class="feature-icon">✳</div><h3>Original 2D storytelling</h3><p>Short-form 2D AI videos shaped around a clear idea, visual direction, movement, pacing and storytelling.</p></article>
+          <article class="feature"><div class="feature-icon">⌘</div><h3>Learn the creation workflow</h3><p>The digital packs collect selected resources. The Complete Pack also includes a screen recording showing my process step by step.</p></article>
+        </div>
+        <div class="contact-strip">
+          <div class="contact-tile"><strong>BUY A CREATOR PACK</strong><span>For Starter Pack ₹99 and Complete Pack ₹149.</span><a href="https://t.me/nikit_bisht" target="_blank" rel="noopener">Telegram: @nikit_bisht ↗</a></div>
+          <div class="contact-tile"><strong>VIDEO REPOST PERMISSION</strong><span>For licensing rates and approval to repost selected videos.</span><a href="https://www.instagram.com/nikitbisht1/" target="_blank" rel="noopener">Instagram: @nikitbisht1 ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head"><div class="kicker">02 — THE PROCESS</div><h2>From a simple idea<br>to a finished visual.</h2><p class="section-desc">A practical overview of the creative stages covered by the resources.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-num">STEP / 01</div><h3>Build the concept</h3><p>Plan the story, characters, scene layout, mood and visual direction for the 2D video.</p></article>
+          <article class="step"><div class="step-num">STEP / 02</div><h3>Prepare the prompts</h3><p>Write and refine prompts that guide the AI towards the intended characters, scenes, style and mood.</p></article>
+          <article class="step"><div class="step-num">STEP / 03</div><h3>Create and refine</h3><p>Review the generated result, make creative refinements and prepare the finished 2D video.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="references">
+      <div class="container">
+        <div class="section-head"><div class="kicker">03 — SELECTED WORK</div><h2>Watch the <span class="gradient-text">references.</span></h2><p class="section-desc">These are examples of my original 2D video work. They show the kind of visual storytelling and animation style I create.</p></div>
+        <div class="video-grid">
+          <article class="video-card"><video controls playsinline preload="metadata" poster=""><source src="video-one.mp4" type="video/mp4">Your browser does not support the video element.</video><div class="video-info"><strong>Reference video 01</strong><span>Video / 01</span></div></article>
+          <article class="video-card"><video controls playsinline preload="metadata"><source src="video-two.mp4" type="video/mp4">Your browser does not support the video element.</video><div class="video-info"><strong>Reference video 02</strong><span>Video / 02</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-made">
+      <div class="container">
+        <div class="section-head"><div class="kicker">04 — HOW THE VIDEOS ARE MADE</div><h2>Code is part of<br><span class="gradient-text">the animation.</span></h2><p class="section-desc">The videos featured here are original 2D AI creations. My creative role includes developing the idea, guiding the visual direction with prompts, reviewing generated results and refining the final video.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01 / DESIGN</div><h3>Idea & visual direction</h3><p>Develop the concept, characters, mood and visual style for the 2D AI video.</p></article>
+          <article class="step"><div class="step-num">02 / ANIMATE</div><h3>Prompt & generation</h3><p>Use carefully prepared prompts to guide the AI in creating the intended 2D scenes and visuals.</p></article>
+          <article class="step"><div class="step-num">03 / POLISH</div><h3>Review & refine</h3><p>Review the generated visuals, make creative adjustments and prepare the finished video for publishing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="container">
+        <div class="section-head"><div class="kicker">05 — DIGITAL PRODUCTS</div><h2>Choose your <span class="gradient-text">creator pack.</span></h2><p class="section-desc">One-time manual purchase. Select a pack and contact me on Telegram. I’ll share payment details, verify your payment and then deliver your resources.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="plan-label">The essentials</div><div class="price"><strong>₹99</strong></div><div class="price-note">KNOX Starter Pack · Digital ZIP</div>
+            <p class="plan-desc">The core resources to help you set up and experiment with the video creation workflow.</p>
+            <ul class="check-list">
+              <li><span class="check">✓</span> Curated GitHub skills collection</li>
+              <li><span class="check">✓</span> Skills setup and usage resources</li>
+              <li><span class="check">✓</span> TXT file with useful GitHub skill links</li>
+              <li><span class="check">✓</span> Basic video generation prompt</li>
+              <li><span class="check">✓</span> Advanced video generation prompt</li>
+              <li><span class="check">✓</span> Reference styling and prompts</li>
+              <li><span class="check">✓</span> Organised resource files in a ZIP package</li>
+              <li><span class="check">✓</span> Starter instructions to help you begin</li>
+            </ul>
+            <a class="btn btn-secondary contact-link buy-link" data-plan="KNOX Starter Pack (₹99)" href="https://t.me/nikit_bisht" target="_blank" rel="noopener">Buy Starter on Telegram — ₹99 ↗</a>
+            <div class="note">Contact me on Telegram for payment instructions.</div>
+          </article>
+          <article class="price-card featured">
+            <div class="popular">Best value</div><div class="plan-label">The complete experience</div><div class="price"><strong>₹149</strong></div><div class="price-note">KNOX Complete Pack · Resources + recording</div>
+            <p class="plan-desc">Everything in Starter, plus a screen-recorded, step-by-step look at my creation workflow.</p>
+            <ul class="check-list">
+              <li><span class="check">✓</span> Everything included in Starter Pack</li>
+              <li><span class="check">✓</span> Screen recording of my video creation workflow</li>
+              <li><span class="check">✓</span> Step-by-step process demonstration</li>
+              <li><span class="check">✓</span> Follow along at your own pace</li>
+              <li><span class="check">✓</span> Practical walkthrough of the creation stages</li>
+            </ul>
+            <a class="btn btn-primary contact-link buy-link" data-plan="KNOX Complete Pack (₹149)" href="https://t.me/nikit_bisht" target="_blank" rel="noopener">Buy Complete on Telegram — ₹149 ↗</a>
+            <div class="note">Contact me on Telegram for payment instructions.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="licensing">
+      <div class="container">
+        <div class="section-head"><div class="kicker">06 — CREATOR LICENSING</div><h2>Want to repost a KNOX video?</h2><p class="section-desc">Ask for permission through Instagram DM before reposting. These are permission fees for the listed number of videos—not an automatic transfer of ownership.</p></div>
+        <div class="license-wrap">
+          <div class="license-row"><div><strong>Single video</strong><small>Permission request for 1 video</small></div><div class="license-price">₹19</div></div>
+          <div class="license-row"><div><strong>Small bundle</strong><small>Permission request for 3 videos</small></div><div class="license-price">₹49</div></div>
+          <div class="license-row"><div><strong>Creator bundle</strong><small>Permission request for 7 videos</small></div><div class="license-price">₹99</div></div>
+          <div class="license-row"><div><strong>Extended bundle</strong><small>Permission request for 30 videos</small></div><div class="license-price">₹500</div></div>
+        </div>
+        <p class="note" style="text-align:left;margin-top:14px">All requests are subject to written approval and any usage conditions confirmed by KNOX.</p>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="container">
+        <div class="section-head"><div class="kicker">07 — PLEASE READ BEFORE REPOSTING</div><h2>Instagram reposting<br><span class="gradient-text">& copyright rules.</span></h2><p class="section-desc">This page explains KNOX's permission process. It is a creator policy for using my videos; it is not an official Instagram policy page.</p></div>
+        <div class="policy-intro"><div class="policy-number">IMPORTANT / PERMISSION FIRST</div><h3 style="margin:8px 0 0">Do not repost first and ask later.</h3><p>If you want to upload one of my videos to your Instagram account, send me a DM and receive clear written approval before downloading, uploading or publishing it. No reply does not mean permission.</p></div>
+        <div class="policy-grid">
+          <article class="policy"><h3>01. How to request permission</h3><ul><li>DM my Instagram account: <strong>@nikitbisht1</strong>.</li><li>Send the link or identify the exact KNOX video.</li><li>Tell me the Instagram account that will repost it.</li><li>Explain whether it is a personal, theme-page or business account.</li><li>Wait for my written approval and confirmed fee before posting.</li></ul></article>
+          <article class="policy"><h3>02. Reposting permission fees</h3><ul><li>1 video — <strong>₹19</strong></li><li>3 videos — <strong>₹49</strong></li><li>7 videos — <strong>₹99</strong></li><li>30 videos — <strong>₹500</strong></li></ul><p>These are request rates, not automatic permission. The exact videos and permitted account/use must be approved by me first.</p></article>
+          <article class="policy"><h3>03. What approval allows</h3><ul><li>Only the specific video(s) approved in our DM.</li><li>Only the account and platform agreed in writing.</li><li>Keep the creator credit/caption attribution visible as agreed.</li><li>Use the video in its approved form and within the agreed scope.</li></ul><p>Approval for one account or one video does not automatically cover other accounts, platforms or future uploads.</p></article>
+          <article class="policy"><h3>04. What is not allowed</h3><ul><li>Reposting before receiving written permission.</li><li>Removing or hiding creator credit, watermark or attribution.</li><li>Claiming the animation, story or edit as your own work.</li><li>Reselling, sublicensing or giving the video to another page.</li><li>Using the video in ads, promotions or commercial campaigns unless separately approved.</li><li>Editing the video in a misleading, offensive or harmful way.</li></ul></article>
+          <article class="policy warning"><h3>05. If a video is reposted without permission</h3><p>I may report the post through Instagram's available intellectual-property or copyright reporting process and may request removal. I may do so without sending an individual warning first. Any report will be made through the platform's process and subject to its review.</p></article>
+          <article class="policy"><h3>06. Payment does not transfer ownership</h3><p>A reposting fee, where accepted, grants only the limited permission confirmed in writing. It does not sell the video, transfer copyright or give unrestricted rights to reuse, modify, distribute or monetise it.</p></article>
+        </div>
+        <div class="notice"><strong>PLEASE NOTE:</strong> Buying a KNOX creator pack does not include permission to repost KNOX videos. Reposting permission and digital-pack purchases are separate.</div>
+        <div class="rules-cta"><a class="btn btn-primary" href="https://www.instagram.com/nikitbisht1/" target="_blank" rel="noopener">DM @nikitbisht1 for permission ↗</a><a class="btn btn-secondary" href="#licensing">See reposting rates ↓</a></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head"><div class="kicker">08 — FAQ</div><h2>Good to know.</h2><p class="section-desc">A few quick answers before you get started.</p></div>
+        <div class="faq-list">
+          <details><summary>How do I purchase a course?</summary><p>Choose a pack and tap its Telegram button. Message me on Telegram with the plan name. I’ll share payment instructions, verify your payment and then deliver your purchase.</p></details>
+          <details><summary>Is payment automatic?</summary><p>No. There is no payment gateway or automatic checkout. Payments are handled manually after I share the payment details with you.</p></details>
+          <details><summary>How will I receive the resources?</summary><p>After payment verification, I'll send the digital resources using the delivery method confirmed with you, such as a private download link or ZIP file.</p></details>
+          <details><summary>Can I share the course ZIP or download link?</summary><p>No. The paid resources are for the purchaser's personal use. Do not redistribute, resell or publicly share the files or private links.</p></details>
+          <details><summary>Does paying the reposting fee automatically give permission?</summary><p>No. First DM @nikitbisht1 with the exact video and account details. Permission is valid only after I approve the request in writing and confirm the fee and usage conditions.</p></details>
+          <details><summary>Does buying a creator pack include reposting rights?</summary><p>No. Buying the Starter or Complete Pack gives access to the listed learning resources only. Permission to repost my original videos is a separate request.</p></details>
+          <details><summary>Are KNOX videos original 2D videos?</summary><p>Yes. KNOX videos are original 2D AI videos. I develop the ideas and prompts behind them, then review and refine the results. The references on this page are examples of my work.</p></details>
+          <details><summary>Will I get guaranteed results?</summary><p>No specific views, reach, followers or income are guaranteed. The packs provide creative resources and a workflow demonstration to help you learn and experiment.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="final-cta">
+          <div><div class="kicker">YOUR NEXT IDEA STARTS HERE</div><h2>Ready to create with KNOX?</h2><p>Want to learn the workflow, ask about a pack or request repost permission? Get in touch.</p></div>
+          <div class="cta-actions"><a class="btn btn-primary" href="https://t.me/nikit_bisht" target="_blank" rel="noopener">Course packs on Telegram ↗</a><a class="btn btn-secondary" href="https://www.instagram.com/nikitbisht1/" target="_blank" rel="noopener">Repost requests on Instagram ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><a class="brand" href="#home"><span class="brand-mark">K</span><span>KNOX</span></a><div class="footer-copy" style="margin-top:12px">© <span id="year"></span> KNOX. All rights reserved.</div></div>
+      <div class="footer-links"><a href="#courses">Courses</a><a href="#licensing">Rates</a><a href="#rules">Repost rules</a><a href="https://www.instagram.com/nikitbisht1/" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/nikit_bisht" target="_blank" rel="noopener">Telegram</a></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Opening contact…</div>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{
+      const open=navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded',String(open));
+      menuBtn.textContent=open?'✕':'☰';
+    });
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+      navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';
+    }));
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+  </script>
+</body>
+</html>
